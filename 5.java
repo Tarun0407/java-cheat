@@ -1,57 +1,40 @@
-class Shape {
-    void draw() {
-        System.out.println("Drawing a shape");
-    }
 
-    void erase() {
-        System.out.println("Erasing a shape");
-    }
+interface Resizable {
+    void resizeWidth(int width);
+    void resizeHeight(int height);
 }
 
-class Circle extends Shape {
-    void draw() {
-        System.out.println("Drawing circle");
+class Rectangle implements Resizable {
+    int width, height;
+
+    Rectangle(int w, int h) {
+        width = w;
+        height = h;
     }
 
-    void erase() {
-        System.out.println("Erasing circle");
-    }
-}
-
-class Triangle extends Shape {
-    void draw() {
-        System.out.println("Drawing Triangle");
+    public void resizeWidth(int width) {
+        this.width = width;
     }
 
-    void erase() {
-        System.out.println("Erasing Triangle");
-    }
-}
-
-class Square extends Shape {
-    void draw() {
-        System.out.println("Drawing Square");
+    public void resizeHeight(int height) {
+        this.height = height;
     }
 
-    void erase() {
-        System.out.println("Erasing square");
+    void display() {
+        System.out.println("Width : " + width);
+        System.out.println("Height : " + height);
     }
 }
 
 public class Main {
     public static void main(String[] args) {
-        Shape s;
+        Rectangle r = new Rectangle(10, 20);
+        System.out.println("Original Rectangle : ");
+        r.display();
 
-        s = new Circle();
-        s.draw();
-        s.erase();
-
-        s = new Triangle();
-        s.draw();
-        s.erase();
-
-        s = new Square();
-        s.draw();
-        s.erase();
+        r.resizeWidth(30);
+        r.resizeHeight(40);
+        System.out.println("Resized Rectangle : ");
+        r.display();
     }
 }
